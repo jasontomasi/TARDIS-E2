@@ -1,31 +1,33 @@
 @name SIDRAT landing bay (IntuitiveNZ)
 @inputs RECALL RETURN FINDBAYS
-@persist [Explodable1 Explodable2 Explodable3 Explodable4]:entity TardisMass ParadoxRandom ParadoxTimer Tardises:array GPSes:array TardisCount:number GPSCount:number LandingBayRange:number E2POS1:vector E2POS2:vector LandingBayMaterial:string LandingBayShield:string LandingBayColor:vector LandingBayGPS:string Pyraorbit1 Pyraorbit2 Pyraorbit3 T Cring Cring2 Timer SEQ1 Nearby:vector TargetTARDIS:entity HoloSwirlPos:vector HoloSwirlScale HoloSwirlAlpha HoloSwirlMaterial:string X1 X2 X3 X4 X5 HoloPeopleConsole:number HoloPeopleIncre:number HOLOPERSONSPACING:vector SPACINGRADIUS
+@persist [Explodable1 Explodable2 Explodable3 Explodable4 Explodable5 Explodable6 Explodable7]:entity TardisMass ParadoxRandom ParadoxTimer Tardises:array GPSes:array TardisCount:number GPSCount:number LandingBayRange:number E2:entity E2POS1:vector E2POS2:vector LandingBayMaterial:string LandingBayShield:string LandingBayColor:vector LandingBayGPS:string Pyraorbit1 Pyraorbit2 Pyraorbit3 T Cring Cring2 Timer SEQ1 Nearby:vector TargetTARDIS:entity HoloSwirlPos:vector HoloSwirlScale HoloSwirlAlpha HoloSwirlMaterial:string X1 X2 X3 X4 X5 HoloPeopleConsole:number HoloPeopleIncre:number HOLOPERSONSPACING:vector SPACINGRADIUS
 
 runOnChat(1)
 interval(200)
 
 # holoAng(98, holoEntity(98):angles() + ang(vec(0,6/0.75,0)))
 
-E2POS1 = entity():toWorld(vec(0,0,8))
-E2POS2 = entity():toWorld(vec(0,0,5))
+E2     = entity()
+E2POS  = E2:toWorld(vec(0,0,0))
+E2POS1 = E2:toWorld(vec(0,0,8))
+E2POS2 = E2:toWorld(vec(0,0,5))
 
-#holoAng(90, entity():angles())
-#holoAng(95, entity():angles())
-#holoAng(96, entity():angles())
-#holoAng(97, entity():angles())
-#holoAng(98, entity():angles())
+#holoAng(90, E2:angles())
+#holoAng(95, E2:angles())
+#holoAng(96, E2:angles())
+#holoAng(97, E2:angles())
+#holoAng(98, E2:angles())
 
 if (SEQ1 == 1) {
 
-	timer("HoloRingSwirl",100)
+	timer("HoloRingSwirl", 100)
 
     Timer += 30
     Cring2 = 0.05 + (sin(Timer+50) * 9)
     Cur = curtime()
 
         # TIME ROTOR ASC/DESC DURING SEQ
-        holoPos(95, entity():pos() + vec(0,0,-15) - vec(0,0,Cring2))
+        holoPos(95, E2POS + vec(0,0,-15) - vec(0,0,Cring2))
 		
 		# PYRAMID ROTATES FASTER DURING SEQ
         #holoMaterial(97, "debug/env_cubemap_model")
@@ -41,7 +43,7 @@ if (SEQ1 == 1) {
         #CONSOLE
         #holoAng(96, ang(0, Cur * -40, 0))
         
-        #holoAng(95, entity():angles())
+        #holoAng(95, E2:angles())
 
 
     for (I = 200, 250) {
@@ -54,9 +56,12 @@ if (SEQ1 == 1) {
 if (SEQ1 == 0) {
 		# TIME ROTOR IDLE POS
         #holoPos(95, E2POS1 + vec(0,0,-25) - vec(0,0,Cring2))
-	    #holoMaterial(95, "")
-        #holoPos(95, entity():pos() + vec(0,0,-50))
+	    holoMaterial(95, "")
+        #holoPos(95, E2POS + vec(0,0,-50))
+		holoColor(95, vec(55,55,255))  #(109,109,109))
         
+		holoMaterial(98, "models/props_lab/cornerunit_cloud")  # Effects/combinedisplay_dump, debug/env_cubemap_model
+		
         # PYRAMID ROTATES CONTINUOUSLY
         #holoMaterial(97, "")
         #holoAng(97, ang(0, Cur * 30, -180))
@@ -94,7 +99,7 @@ concmd("wire_expression2_quotasoft 500000")
 
 	HoloPeopleIncre = 0
 	HoloPeopleConsole = 6
-	HoloSwirlPos = entity():pos() + vec(0,0,90)
+	HoloSwirlPos = E2POS + vec(0,0,90)
     HoloSwirlScale = 2.5
     HoloSwirlAlpha = 255
 	HoloSwirlMaterial = "models/props_combine/cit_beacon"  # models/props_combine/cit_beacon, models/props_combine/portalball001_sheet
@@ -106,20 +111,18 @@ concmd("wire_expression2_quotasoft 500000")
 	#R2 = R2 + 150 * 5
 	#R3 = R3 + 200 * 5
 
-    # propSpawn("models/maxofs2d/hover_rings.mdl", entity():pos() + vec(0,0,120), ang(0,0,0), 1)
-    # propSpawn("models/doctorwho1200/hellbent/console.mdl", entity():pos(), entity():angles(), 0)
+    # propSpawn("models/maxofs2d/hover_rings.mdl", E2POS + vec(0,0,120), ang(0,0,0), 1)
+    # propSpawn("models/doctorwho1200/hellbent/console.mdl", E2POS, E2:angles(), 0)
 
     soundPlay(1, 10, "ambient/levels/labs/teleport_mechanism_windup3.wav")
 
     SEQ1 = 0
-    #E2 = entity():pos() + vec(0,0,8)  #original Z axis offset 45
-    E2POS1 = entity():toWorld(vec(0,0,8))
 
 	# CENTRAL SPHERE
     holoCreate(98)
-    holoParent(98, entity())
+    holoParent(98, E2)
     holoPos(98, E2POS1 + vec(0,0,200))  #holoPos(98, E2POS1 + vec(0,0,450))
-    holoMaterial(98, "Effects/combinedisplay_dump")  # Effects/combinedisplay_dump, debug/env_cubemap_model
+    holoMaterial(98, "models/props_lab/cornerunit_cloud")  # Effects/combinedisplay_dump, debug/env_cubemap_model
     holoModel(98, "hq_sphere")  # icosphere
     #holoColor(98, vec(255,0,255)) # GREEN vec(0,255,0)
     #holoColor(98, vec(255,70,255))
@@ -129,61 +132,63 @@ concmd("wire_expression2_quotasoft 500000")
 
  # PYRAMID
     #holoCreate(97)
-    #holoParent(97, entity())
+    #holoParent(97, E2)
     #holoPos(97, E2POS1 + vec(0,0,330))
     #holoMaterial(97, "debug/env_cubemap_model")
     #holoModel(97, "pyramid")
     #holoColor(97, vec(0,0,0))
     #holoScaleUnits(97, vec(200,200,200))
-    #holoAng(97, entity():angles() + ang(0,0,-180))
+    #holoAng(97, E2:angles() + ang(0,0,-180))
     #holoAlpha(97, 200)
     #holoDisableShading(97, 1)
 
  # CONSOLE
     holoCreate(96)
-    holoParent(96, entity())
+    holoParent(96, E2)
     holoPos(96, E2POS1 + vec(0,0,-5))
     #holoModel(96, "models/doctorwho1200/hellbent/console.mdl")
     holoModel(96, "models/doctormemes/keltyj/console.mdl")
-    holoAng(96, entity():angles())
+    holoAng(96, E2:angles())
     holoDisableShading(96, 1)
 
  # TIME ROTOR
     holoCreate(95)
-    holoParent(95, entity())
+    holoParent(95, E2)
     holoPos(95, E2POS1 + vec(0,0,-10)) # 20 above
-    holoModel(95, "models/artixc/mcgannvthr/rotor.mdl")  # models/doctormemes/newbarp/rotor.mdl
+    holoModel(95, "models/artixc/mcgann/rotor.mdl")  # models/doctormemes/newbarp/rotor.mdl
     #holoMaterial(95, "models/alyx/emptool_glow")
-    holoColor(95, vec(255,255,255))  #(109,109,109))
-    holoAng(95, entity():angles())
-    holoDisableShading(95, 1)
+    holoColor(95, vec(55,55,255))  #(109,109,109))
+    holoAng(95, E2:angles())
+    holoDisableShading(95, 0)
 
  # CONSOLE ATTACHMENT
     #holoCreate(90)
-    #holoParent(90, entity())
-    #holoPos(90, entity():pos())
+    #holoParent(90, E2)
+    #holoPos(90, E2POS)
     #holoModel(90, "models/artixc/mcgannr/console_gutters.mdl")
     #holoMaterial(90, "models/alyx/emptool_glow")
     #holoColor(90, vec(255,223,127))
-    #holoAng(90, entity():angles())
+    #holoAng(90, E2:angles())
 	#holoDisableShading(90, 1)
 
  # TIME ROTOR ILLUMINATION
-    #lightCreate(1)
-    #lightColor(1, 20000 * vec(255,50,0))
-    #lightParent(1, entity())
-    #lightDistance(1, 50000)
+    lightCreate(1)
+    lightColor(1, 10000 * vec(255,50,0))
+	lightPos(1, E2POS)
+    lightParent(1, E2)
+    lightDistance(1, 10000)
 
  # CONSOLE PEOPLE
 for (I = 300, 300+HoloPeopleConsole) {
 
-	HoloPeopleIncre = HoloPeopleIncre + 1
+    HoloPeopleIncre++
+	#HoloPeopleIncre = HoloPeopleIncre + 1
     SPACINGRADIUS = max(HoloPeopleConsole * 2/pi()/2, 60)
     HOLOPERSONSPACING = vec(SPACINGRADIUS,0,0):rotate(0,-(360/HoloPeopleConsole*HoloPeopleIncre + Cur),0)
 
-		holoCreate(I, entity():pos())
-		holoAlpha(I, 0)
-		holoPos(I, entity():pos() + HOLOPERSONSPACING)
+		holoCreate(I, E2POS)
+		#holoAlpha(I, 0)
+		holoPos(I, E2POS + HOLOPERSONSPACING)
 		holoModel(I, "models/player/gman_high.mdl")
 		#holoMaterial(I, "models/props_combine/tpballglow")
 		holoAnim(I, "")   # run_fist, taunt_robot
@@ -191,7 +196,7 @@ for (I = 300, 300+HoloPeopleConsole) {
 		holoDisableShading(I, 1)
 		holoParent(I, entity())
 
-	DIFF1 = holoEntity(I):pos() - entity():pos()
+	DIFF1 = holoEntity(I):pos() - E2POS
 	DIFF2 = DIFF1:toAngle()  + ang(0,180,0)
 
 		holoAng(I, DIFF2)
@@ -203,7 +208,7 @@ for (I = 300, 300+HoloPeopleConsole) {
 function funcFindSidrats() {
 
     findByClass("gmod_tardis")
-    findSortByDistance(entity():pos())
+    #findSortByDistance(E2POS)
     Tardises = findToArray()
     TardisCount = findToArray():count()
 }
@@ -213,8 +218,8 @@ function funcFindSidrats() {
 function funcFindLandingBay() {
     #findByModel("models/beer/wiremod/gps.mdl")
     findByClass("gmod_wire_gps")
-    findClipToSphere(entity():pos(),LandingBayRange)
-    #findSortByDistance(entity():pos())
+    findClipToSphere(E2POS,LandingBayRange)
+    #findSortByDistance(E2POS)
     GPSes = findToArray()
     GPSCount = findToArray():count()
 	
@@ -225,11 +230,19 @@ function funcFindLandingBay() {
 		ChosenGPS = GPSes[BAYLIGHT,entity]
 		TargetGPS = ChosenGPS:pos()
 		
- ChosenGPS:propFreeze(1)
- ChosenGPS:propNotSolid(1)
- ChosenGPS:setMaterial(LandingBayGPS)
- ChosenGPS:setColor(LandingBayColor)
- ChosenGPS:setAlpha(255)
+    ChosenGPS:propFreeze(1)
+    ChosenGPS:propNotSolid(1)
+    ChosenGPS:setMaterial(LandingBayGPS)
+    ChosenGPS:setColor(LandingBayColor)
+    ChosenGPS:setAlpha(255)
+
+    lightCreate(BAYLIGHT + 1)
+    lightColor(BAYLIGHT + 1, 10000 * vec(255,255,255))
+    lightPos(BAYLIGHT + 1, ChosenGPS:pos())
+    lightParent(BAYLIGHT + 1, ChosenGPS)
+    lightDistance(BAYLIGHT + 1, 5000)
+
+	#BAYLIGHT = BAYLIGHT + 1
 
 	}
 	
@@ -239,11 +252,7 @@ function funcFindLandingBay() {
 
 function funcPrimingLandingBays() {
 
-
 Index = 0
-
-
-# E2 = entity():pos() + vec(0,0,50)						#Get the current position (change this if you want)
 
     if (GPSCount < TardisCount | GPSCount == 0) {
     print("TARDISES: ", TardisCount, "GPS chips: ", GPSCount, "Please spawn", TardisCount-GPSCount, "more.")
@@ -255,7 +264,7 @@ Index = 0
     reset()
     }
     
-    if (GPSCount >= TardisCount & (TardisCount > 0)) {
+    if (GPSCount >= TardisCount & TardisCount > 0) {
     #print("OK. TARDISES: ", TardisCount, "GPS chips: ", GPSCount)
     }
 
@@ -270,15 +279,39 @@ foreach(Index,TargetTardis:entity = Tardises) {
     # print("TARDIS",Index,"assigned landing bay",Index)
 
 
-# CHECK IF TARDIS ALREADY OCCUPYING BAY
+# CHECK IF SOMETHING ALREADY OCCUPYING BAY
 
 LandingBayClearance = rangerOffsetHull(TargetTardis:boxSize():z(), ChosenGPS:toWorld(vec(0,0,100)), ChosenGPS:up(), TargetTardis:boxSize())
 
-#if(LandingBayClearance:hit() && LandingBayClearance:entity():type() == "gmod_tardis") {
-    
-    #print("TARDIS already occupying landing bay",Index)
-    #}
-    
+    # if(LandingBayClearance:hit() && LandingBayClearance:entity():type() == "gmod_tardis") {
+
+    if(LandingBayClearance:hit()) {
+
+        if(LandingBayClearance:entity():type() == "gmod_tardis") {
+
+        # ChosenGPS++
+        print("TARDIS already occupying landing bay", Index)
+
+        BlockingObject = LandingBayClearance:entity()
+
+        LandingBayDifference = E2POS - BlockingObject:pos()					              #Subtract them to make a direction
+        LandingBayDistance   = LandingBayDifference:length()						#Gets the LandingBayDistanceance (its the same as ChosenGPS:pos():LandingBayDistanceance(E2))
+        LandingBayHoloAngle  = LandingBayDifference:toAngle()
+
+        #Angle = BlockingObject:angles() * 15 BlockingObject:angVel() * 2
+        #Center = BlockingObject:massCenter()
+        #Right=BlockingObject:right()
+        #Forward=BlockingObject:forward()
+        #Up=BlockingObject:up()
+        #Leverage = BlockingObject:inertia():length()
+
+        #BlockingObject:applyForce(LandingBayHoloAngle - BlockingObject:vel()) * BlockingObject:mass())
+        #BlockingObject:applyAngForce(Angle * Leverage)
+        }
+    }
+
+
+
 ####################
 
 
@@ -297,14 +330,15 @@ holoModel(Index+40, "cylinder")
 #holoAlpha(Index+40, 100)
 holoPos(Index+40, (ChosenGPS:pos() + E2POS2) / 2)
 holoAng(Index+40, LandingBayHoloAngle)			#Angle it. adding 90 to pitch because it is a cylinder, so I want to scale its Z, not its X.
-holoScale(Index+40, vec(6,6,LandingBayDistance) / 12)					#Scale it to make it as long as the LandingBayDistanceance.
+holoScale(Index+40, vec(2,2,LandingBayDistance) / 12)					#Scale it to make it as long as the LandingBayDistanceance.
 holoMaterial(Index+40, "models/alyx/emptool_glow")    # models/props_combine/cit_beacon, models/alyx/emptool_glow, models/props_combine/portalball001_sheet, Models/props_combine/masterinterface01c
 holoColor(Index+40, vec(51,153,255), 255)
+holoDisableShading(Index+40, 1)
 #Colours: BLUE 51,153,255.
 
 
 #lightCreate(Index+10)
-#lightColor(Index+10, 20000 * vec(255,255,255))
+#lightColor(Index+10, 10000 * vec(255,255,255))
 #lightPos(Index+10, ChosenGPS:pos())
 #lightParent(Index+10, ChosenGPS)
 #lightDistance(Index+10, 5000)
@@ -325,11 +359,11 @@ Index++
 }
 
 
-if (TargetTardis:tardisHealth() == 0 ) {
+if (TargetTardis:tardisHealth() <= 99 ) {
     
 	print("TARDIS",Index,"DAMAGED @",TargetTardis:pos())
  
-    if(TargetTardis:tardisSelfrepairing()==0) {
+    if(TargetTardis:tardisSelfrepairing() == 0) {
 		TargetTardis:tardisSelfrepair()
     }
 
@@ -351,10 +385,17 @@ Index = 0
 
 foreach(Index,TargetTardis:entity = Tardises) {
 
-    TardisHeight = TargetTardis:boxSize():z()
-    TardisHalfHeight = TardisHeight / 2
+# JASON:
+	if(TargetTardis:tardisSelfrepairing() == 1) {
+		RepairTime = TargetTardis:tardisSelfrepairTime()
+		print("TARDIS",Index,"repair duration:", RepairTime)
+		#timer("....", RepairTime)
+    }
 
     if (TargetTardis:isValid() & TargetTardis:tardisHealth() > 13 & TargetTardis:tardisSelfrepairing() == 0 & TargetTardis:tardisArtronEnergy() >= 12) {
+
+    TardisHeight = TargetTardis:boxSize():z()
+    TardisHalfHeight = TardisHeight / 2
 
     ChosenGPS = GPSes[Index,entity]
     TargetGPS = ChosenGPS:pos()
@@ -363,10 +404,11 @@ foreach(Index,TargetTardis:entity = Tardises) {
     holoCreate(Index)
     holoPos(Index, vec(TargetGPS:x(), TargetGPS:y(), TargetGPS:z()+TardisHalfHeight))
     holoAng(Index, ChosenGPS:angles())
-    holoScaleUnits(Index, vec(TargetTardis:boxSize():x()+40,TargetTardis:boxSize():y()+40,TargetTardis:boxSize():z()+17))
+    holoScaleUnits(Index, vec(TargetTardis:boxSize():x()+40, TargetTardis:boxSize():y()+40, TargetTardis:boxSize():z()+17))
     holoModel(Index, "cylinder")
     holoMaterial(Index, LandingBayShield)
-    holoColor(Index, LandingBayColor,255)
+    holoColor(Index, LandingBayColor, 255)
+	#holoDisableShading(Index, 1)
 
 
 
@@ -374,13 +416,13 @@ foreach(Index,TargetTardis:entity = Tardises) {
     holoCreate(Index+200)
     holoPos(Index+200, TargetGPS + vec(0,0,40))
     holoAng(Index+200, ChosenGPS:angles())
-    holoScaleUnits(Index+200, vec(TargetTardis:boxSize():x()+35, TargetTardis:boxSize():y()+35, 40))
+    holoScaleUnits(Index+200, vec(TargetTardis:boxSize():x()+40, TargetTardis:boxSize():y()+40, 20))
     holoModel(Index+200, "hq_torus_thin")  # hq_torus_thin, 
-    #holoMaterial(Index+200, "models/props_combine/stasisfield_beam")
+    holoMaterial(Index+200, "models/props_combine/stasisfield_beam")
     holoColor(Index+200, vec(250,0,0), 200)
 
 
-    if(TargetTardis:tardisPowered()==0) {
+    if(TargetTardis:tardisPowered() == 0) {
 		TargetTardis:tardisPower()
     }
 
@@ -396,31 +438,31 @@ foreach(Index,TargetTardis:entity = Tardises) {
 		SickTardisIncoming = 1
     }
 	
-	if(TargetTardis:tardisBraking()==1) {
+	if(TargetTardis:tardisBraking() == 1) {
 		TargetTardis:tardisHandbrake()
-        }
-    if(TargetTardis:tardisFlying()==1) {
+    }
+    if(TargetTardis:tardisFlying() == 1) {
 		TargetTardis:tardisFlightmode()
-            }
-    if(TargetTardis:tardisPhyslocked()==0) {
+    }
+    if(TargetTardis:tardisPhyslocked() == 0) {
 		TargetTardis:tardisPhyslock()
-            }
-    if(TargetTardis:tardisLongflighted()==1) {
+    }
+    if(TargetTardis:tardisLongflighted() == 1) {
 		TargetTardis:tardisLongflight()
-	        }
-    if(TargetTardis:tardisOpened()==1) {
+	}
+    if(TargetTardis:tardisOpened() == 1) {
 			TargetTardis:tardisDoor()	
-        	}  
-    if(TargetTardis:tardisVisible()==0) {
+    }  
+    if(TargetTardis:tardisVisible() == 0) {
 		TargetTardis:tardisPhase()
-	        }
-    if(TargetTardis:tardisInVortex()==1) {
+	}
+    if(TargetTardis:tardisInVortex() == 1) {
 		TargetTardis:tardisSetDestination(TargetGPS, ChosenGPS:angles())
 		TargetTardis:tardisMaterialise()
-			}
-    if(TargetTardis:tardisInVortex()==0) {
+	}
+    if(TargetTardis:tardisInVortex() == 0) {
 		TargetTardis:tardisDemat(TargetGPS, ChosenGPS:angles())
-			}
+	}
 
     timer("deleteholo",18000)
     timer("arrivalchecks",27000)
@@ -437,8 +479,9 @@ foreach(Index,TargetTardis:entity = Tardises) {
 # END FOREACH
 
     if(SickTardisIncoming == 1) {
-        ParadoxRandom = random(3000,6000)
+        ParadoxRandom = random(1000,9000)
         ParadoxTimer = round(ParadoxRandom)
+		timer("paradoxweeping",100)
         timer("paradox1",500)
         timer("paradox1",2000)
         timer("paradox1",4000)
@@ -452,7 +495,7 @@ foreach(Index,TargetTardis:entity = Tardises) {
 function funcClearLandingBay() {
 
     findByClass("gmod_wire_gps")
-    findClipToSphere(entity():pos(),LandingBayRange)
+    findClipToSphere(E2POS,LandingBayRange)
     GPSes = findToArray()
     GPSCount = findToArray():count()
 
@@ -465,33 +508,45 @@ foreach(Index,ClearGPS:entity = GPSes) {
     Tardises = findToArray()
     TardisCount = findToArray():count()
 
-	if(TardisCount >= 1) {
+if(TardisCount >= 1) {
+
+
+## JASON: 
+#for (Index = 1, 50) {
+#    
+#    if (lightEntity(Index):isValid() {
+#		lightRemove(Index)
+#	}
+#}
+
+
+
 
 foreach(Index,ClearTARDIS:entity = Tardises) {
     
-    CheckOccupied = inrange(ClearTARDIS:pos(), ClearGPS:pos() + vec(-60,-60,-60), ClearGPS:pos() + vec(60,60,60))
+    IsOccupied = inrange(ClearTARDIS:pos(), ClearGPS:pos() + vec(-60,-60,-60), ClearGPS:pos() + vec(60,60,60))
     
-    if (CheckOccupied == 1) {
+    if (IsOccupied == 1) {
 
         if(ClearTARDIS:tardisPowered() == 0) {
 				        ClearTARDIS:tardisPower()
-    			}  
-        if(ClearTARDIS:tardisPhyslocked() == 1 ) {
+    	}  
+        if(ClearTARDIS:tardisPhyslocked() == 0 ) {
 		          ClearTARDIS:tardisPhyslock()
-            }
+        }
         if(ClearTARDIS:tardisLongflighted() == 0) {
 		          ClearTARDIS:tardisLongflight()
-	        }
-        if(ClearTARDIS:tardisBraking()==1) {
+	    }
+        if(ClearTARDIS:tardisBraking() == 1) {
 		              ClearTARDIS:tardisHandbrake()
         }
 
         ClearTARDIS:tardisDemat(vec(0,0,0), ang(0,0,0))
-}	
+    }
 }
- }
+}
 	elseif(TardisCount == 0) {
-		print("No SIDRATs found!")
+		print("Clearing... No SIDRATs found!")
 	}
 }
 
@@ -518,10 +573,15 @@ if(COMMAND=="!recall") {
     timer("TimerOne",50)
 }
 
+if(COMMAND=="!findbays") {
+    hideChat(1)
+    funcFindLandingBay()
+}
+
 elseif(COMMAND=="!clear") {
     hideChat(1)
 	funcClearLandingBay()
-    }
+}
 
 }
 
@@ -588,7 +648,7 @@ if(clk("HoloRingSwirl")) {
 if(clk("TimerOne")) {
 	# Console people
 	for (I = 300, 300+HoloPeopleConsole) {
-        holoRenderFX(I, 1)
+        #holoRenderFX(I, 1)
         holoAlpha(I, 255)
         holoAnim(I, "run_fist")
     }
@@ -601,10 +661,10 @@ if(clk("TimerTwo")) {
 	SEQ1 = 1
 	
 	# Console people
-	for (I = 300, 300+HoloPeopleConsole) {
-        holoRenderFX(I, 3)
-        holoAlpha(I, 70)
-    }
+#	for (I = 300, 300+HoloPeopleConsole) {
+        #holoRenderFX(I, 3)
+        #holoAlpha(I, 70)
+#    }
 	
 	# Make the swirling rings around the console
 	holoCreate(250, HoloSwirlPos+vec(0,0,15*HoloSwirlScale), vec(1*HoloSwirlScale,1*HoloSwirlScale,0.25*HoloSwirlScale), ang(0,0,0),vec4(255,200,0,HoloSwirlAlpha),"models/hunter/tubes/tube2x2x025.mdl")
@@ -614,11 +674,12 @@ if(clk("TimerTwo")) {
     holoCreate(254, HoloSwirlPos+vec(0,0,-5*HoloSwirlScale), vec(1*HoloSwirlScale,1*HoloSwirlScale,0.25*HoloSwirlScale), ang(0,0,0),vec4(255,0,97,HoloSwirlAlpha),"models/hunter/tubes/tube2x2x025.mdl")
         
     for(I = 250, 254) {
+		holoDisableShading(I, 1)
         holoMaterial(I, HoloSwirlMaterial)
-        holoParent(I, entity())
+        holoParent(I, E2)
     }
 
-	   holoAng(250, ang(0,X1,randint(-60,60)))
+	holoAng(250, ang(0,X1,randint(-60,60)))
     holoAng(251, ang(0,X2,randint(-60,60)))
     holoAng(252, ang(0,X3,randint(-60,60)))
     holoAng(253, ang(0,X4,randint(-60,60)))
@@ -627,18 +688,18 @@ if(clk("TimerTwo")) {
     #lightDistance(1, 50000)
     soundPlay(2, 10, "drmatt/tardis/flight_loop_damaged.wav", 20)
 
-    #holoMaterial(98, "models/props_combine/masterinterface01c")
-    #holoColor(98, vec(255,70,255))  # ORANGE
+    holoMaterial(98, "models/props_combine/masterinterface01c")
+    holoColor(98, vec(255,70,255))  # ORANGE
     #holoRenderFX(98, 15)
     
-    #holoMaterial(97, "models/props_combine/masterinterface01c")
-    #holoColor(97, vec(255,255,255))  # ORANGE
+    holoMaterial(97, "models/props_combine/masterinterface01c")
+    holoColor(97, vec(255,255,255))  # ORANGE
     #holoRenderFX(97, 0)
     
-	holoColor(95, vec(255,255,255)) #GOLD
-	holoMaterial(95, "models/props_combine/tpballglow")
+	#holoColor(95, vec(255,255,255)) #GOLD
+	#holoMaterial(95, "models/props_combine/tpballglow")
 	
-    # E2 = entity():pos() + vec(0,0,50)
+    # E2 = E2POS + vec(0,0,50)
     CircleDifference = holoEntity(98):pos() - E2POS2						#Subtract them to make a direction
     CircleDistance = CircleDifference:length()							#Gets the LandingBayDistanceance (its the same as ChosenGPS:pos():LandingBayDistanceance(E2POS1))
     CircleHoloAngle = CircleDifference:toAngle() + ang(90,0,0)
@@ -648,11 +709,12 @@ if(clk("TimerTwo")) {
     holoModel(93, "cylinder")
     holoPos(93, (holoEntity(98):pos() + E2POS2) / 2)
     holoAng(93, CircleHoloAngle)
-    holoScale(93, vec(4,4,CircleDistance) / 12)
+    holoScale(93, vec(2,2,CircleDistance) / 12)
     holoMaterial(93, "models/props_combine/tpballglow")
     holoColor(93, vec(255,0,0), 255)  # vec(0,213,255), 255)
-    
-    # vec(255,132,0 # ORANGE
+    holoDisableShading(93, 1)
+	
+    # vec(255,132,0) # ORANGE
     
     #holoRenderFX(95, 9)
         
@@ -668,6 +730,7 @@ if(clk("TimerTwo")) {
     #holoScaleUnits(96, vec(380,380,380))
     #holoAng(96, ang(0,0,-180))
     #holoParent(96, holoEntity(98))
+	#holoDisableShading(96, 1)
 
     funcFindSidrats()
     timer("TimerThree", 4000)
@@ -689,35 +752,86 @@ if(clk("TimerFive")) {
 
 # BOOM: models/props_c17/oildrum001_explosive.mdl, models/the_sniper_9/doctorwho/extras/angels/angelattack.mdl
 
+
+if(clk("paradoxweeping")) {
+	for(X = 260, 264) {
+		holoCreate(X)
+		#holoColor(X, vec(183,0,0))
+		holoPos(X, E2POS + vec(randint(-70), randint(-70), randint(100)))
+		holoAng(X, ang(0,0,0) - ang(randint(100), randint(100), randint(100)))
+		holoParent(X, entity())
+		holoModel(X, "models/the_sniper_9/doctorwho/extras/angels/angelattack.mdl")
+		holoAlpha(X, 255)
+		holoRenderFX(X, 15)
+		holoDisableShading(X, 1)
+	}
+	timer("paradoxweepingmove", 50)
+}
+
+if(clk("paradoxweepingmove")) {
+    holoPos(260, E2POS + vec(randint(55), randint(55), randint(250)))
+    holoAng(260, ang(Cur * 300, 20, 0))
+
+    holoPos(261, E2POS + vec(randint(55), randint(-55), randint(250)))
+    holoAng(261, ang(20, Cur * 300, randint(-100)))
+
+    holoPos(262, E2POS + vec(randint(-55), randint(-55), randint(250)))
+    holoAng(262, ang(0, 20, Cur * 300) )
+	
+	holoPos(263, E2POS + vec(randint(55), randint(-55), randint(250)))
+    holoAng(263, ang(Cur * 300, 0, 20) )
+	
+	holoPos(264, E2POS + vec(randint(-55), randint(55), randint(250)))
+    holoAng(264, ang(0, Cur * 300, 20) )
+
+	timer("paradoxweepingmove", 1000)
+}
+
 if(clk("paradox1")) {
-    Explodable1 = propSpawn("models/props_c17/oildrum001_explosive.mdl", entity():pos() + vec(0,150,100), ang(0,0,0),1)
+    Explodable1 = propSpawn("models/props_c17/oildrum001_explosive.mdl", E2POS + vec(0,150,50), ang(0,0,0),1)
     Explodable1:setAlpha(0)
     Explodable1:propBreak()
-    timer("paradox2", ParadoxTimer * 2)
+	
+	Explodable2 = propSpawn("models/props_c17/oildrum001_explosive.mdl", E2POS + vec(-150,150,50), ang(0,0,0),1)
+    Explodable2:setAlpha(0)
+    Explodable2:propBreak()
+    timer("paradox2", ParadoxTimer * 1.5)
 }
 
 if(clk("paradox2")) {
-    Explodable2 = propSpawn("models/props_c17/oildrum001_explosive.mdl", entity():pos() + vec(-150,150,100), ang(0,0,0),1)
-    Explodable2:setAlpha(0)
-    Explodable2:propBreak()
-    timer("paradox3", ParadoxTimer * 2)
+    Explodable3 = propSpawn("models/props_c17/oildrum001_explosive.mdl", E2POS + vec(150,-150,50), ang(0,0,0),1)
+    Explodable3:setAlpha(0)
+    Explodable3:propBreak()
+	
+	Explodable4 = propSpawn("models/props_c17/oildrum001_explosive.mdl", E2POS + vec(150,-150,50), ang(0,0,0),1)
+    Explodable4:setAlpha(0)
+    Explodable4:propBreak()
+	
+    timer("paradox3", ParadoxTimer * 1.5)
 }
 
 if(clk("paradox3")) {
-    Explodable3 = propSpawn("models/props_c17/oildrum001_explosive.mdl", entity():pos() + vec(150,-150,100), ang(0,0,0),1)
-    Explodable3:setAlpha(0)
-    Explodable3:propBreak()
-    timer("paradox4", ParadoxTimer * 2)
+    Explodable5 = propSpawn("models/props_c17/oildrum001_explosive.mdl", E2POS + vec(150,-150,50), ang(0,0,0),1)
+    Explodable5:setAlpha(0)
+    Explodable5:propBreak()
+	
+	Explodable6 = propSpawn("models/props_c17/oildrum001_explosive.mdl", E2POS + vec(150,-150,50), ang(0,0,0),1)
+    Explodable6:setAlpha(0)
+    Explodable6:propBreak()
+	
+    timer("paradox4", ParadoxTimer * 1.5)
 }
 
 if(clk("paradox4")) {
-    Explodable4 = propSpawn("models/props_c17/oildrum001_explosive.mdl", entity():pos() + vec(150,0,100), ang(0,0,0),1)
-    Explodable4:setAlpha(0)
-    Explodable4:propBreak()
+    Explodable7 = propSpawn("models/props_c17/oildrum001_explosive.mdl", E2POS + vec(150,0,50), ang(0,0,0),1)
+    Explodable7:setAlpha(0)
+    Explodable7:propBreak()
 }
 
 
 if(clk("deleteholo")) {
+
+	stoptimer("paradoxweepingmove")
 
     for (I = 10, 40) {
         #lightRemove(I)
@@ -727,7 +841,7 @@ if(clk("deleteholo")) {
         holoDelete(I)
     }
     
-    for (I = 200, 254) {
+    for (I = 200, 269) {
         holoDelete(I)
     }
 
@@ -742,9 +856,9 @@ if(clk("deleteholo")) {
     
 	# Console people
 	for (I = 300, 300+HoloPeopleConsole) {
-        holoRenderFX(I, 0)
-        holoAlpha(I, 0)
-        holoAnim(I, "")
+        #holoRenderFX(I, 0)
+        #holoAlpha(I, 0)
+        holoAnim(I, "none")
     }
 	
     SEQ1 = 0
@@ -763,16 +877,16 @@ if(clk("arrivalchecks")) {
     
     if(CheckArrived == 1) {
         
-        if(TargetTardis:tardisLocked()==1) {
+        if(TargetTardis:tardisLocked() == 1) {
                 TargetTardis:tardisLock()
 	        }
-        if(TargetTardis:tardisBraking()==0) {
+        if(TargetTardis:tardisBraking() ==0 ) {
 		              TargetTardis:tardisHandbrake()
         }
     
-        if (TargetTardis:tardisHealth() < 20 ) {
+        if (TargetTardis:tardisHealth() <= 99 ) {
             
-            if(TargetTardis:tardisPhyslocked()==0) {
+            if(TargetTardis:tardisPhyslocked() == 0) {
 		              TargetTardis:tardisPhyslock()
             }
             if(TargetTardis:tardisSelfrepairing() == 0) {
@@ -781,9 +895,9 @@ if(clk("arrivalchecks")) {
             }
         }
 		
-		elseif (TargetTardis:tardisHealth() >= 20 ) {
-            if(TargetTardis:tardisPowered()==1) {
-				           TargetTardis:tardisPower()
+		elseif (TargetTardis:tardisHealth() > 20 ) {
+            if(TargetTardis:tardisPowered() == 1) {
+				TargetTardis:tardisPower()
 			}
         }
            
@@ -795,5 +909,4 @@ if(clk("arrivalchecks")) {
     # END FOREACH
     
 }
-
 

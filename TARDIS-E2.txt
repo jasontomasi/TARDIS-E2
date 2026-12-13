@@ -54,7 +54,6 @@ if(first() | dupefinished()) {
 	DeathRescue = 0
 	DRIFTSPIN = 0
 	# OWNER = TARDIS:owner()
-	FuelPercent = TARDIS:tardisArtronEnergy() / TARDIS:tardisMaxArtronEnergy() * 100
 
 
 function preFlightCheck() {
@@ -105,12 +104,12 @@ FLIGHTREADY = 0
 
 function funcPlayerDeath() {
 
-	if(TARDIS:tardisHealth() <= 2){
+	if(TARDIS:tardisHealth() <= 10){
 		print("ERROR: TARDIS damaged")
 		return
     }
 
-	if(TARDIS:tardisArtronEnergy() <= 6) {
+	if(TARDIS:tardisArtronEnergy() <= 7) {
 		print("ERROR: TARDIS fuel too low.")
 		return
 	}
@@ -155,6 +154,7 @@ function makeItPretty(Index:number, Model:string, Where:vector, Angle:angle, Siz
 	{
     holoCreate(Index,Where,Size,Angle,vec(255,255,255),Model)
     holoMaterial(Index,Skin)
+	holoDisableShading(Index, 1)
     HOLONUMBER = HOLONUMBER + 1
 
 } # END FUNCTION
@@ -273,7 +273,8 @@ function funcBarge()
     #makeItPretty(2,"models/effects/splodearc.mdl",Position3,ang(0,0,0),vec(1,1,1),"")
     #makeItPretty(3,"models/effects/splodearc.mdl",Position4,ang(0,0,0),vec(1,1,1),"")
     #makeItPretty(4,"models/effects/splodearc.mdl",Position5,ang(0,0,0),vec(1,1,1),"")
-    makeItPretty(10,"hqsphere",Position1+vec(0,0,50),ang(0,0,0),vec(14,14,14),"models/props_combine/com_shield001a")
+	# models/props_lab/cornerunit_cloud, models/props_combine/com_shield001a
+    makeItPretty(10,"hqsphere",Position1+vec(0,0,50),ang(0,0,0),vec(14,14,14),"models/props_lab/cornerunit_cloud")
 
 
 # D = holoCreate(1,Position0+vec(0,0,85),vec(0.5),ang(0),vec(255,255,255),"hq_sphere")
@@ -665,6 +666,11 @@ function funcGPS2()
 
 function funcStatus()
 	{
+	
+	FuelPercent = TARDIS:tardisArtronEnergy() / TARDIS:tardisMaxArtronEnergy() * 100
+	findByClass("gmod_tardis")
+	TardisCount = findToArray():count()
+	
 		    if(TARDIS:tardisInVortex()==1){
 		              print("Location: -VORTEX-")
             }
@@ -693,23 +699,22 @@ function funcStatus()
 		              print("HADS: OFF")
             }
 			if(TARDIS:tardisSelfrepairing()==1){
-		              print("-REPAIRING-")
+		              print("Health: -REPAIRING-")
+            }
+			if(TARDIS:tardisSelfrepairing()==0){
+		              print("Health: ", TARDIS:tardisHealth())
             }
 			print("Fuel: ", TARDIS:tardisArtronEnergy(), " / ", FuelPercent,"%")
-            print("Health: ", TARDIS:tardisHealth())
 			print("Came from: ", TARDIS:tardisLastPos())
-			print("Size (exterior): ", TARDIS:boxSize())
-
-			findByClass("gmod_tardis")
-			TardisCount = findToArray():count()
+			#print("Size (exterior): ", TARDIS:boxSize())
 			print("TARDISes in universe: ", TardisCount)
 } # END FUNCTION
 
 
 function funcComeToMe()
 	{
-            WHEREAMI = owner():pos()
-            NEARPLAYER = WHEREAMI + vec(0,0,0)
+        WHEREAMI = owner():pos()
+        NEARPLAYER = WHEREAMI + vec(0,0,0)
     
             if(TARDIS:tardisPowered()==0){
 		              TARDIS:tardisPower()
@@ -753,7 +758,7 @@ function funcComeToMe()
 				elseif(TARDIS:tardisBraking()==0) {
 					TARDIS:tardisDemat(NEARPLAYER,ang(0,0,0))     
 				}
-	}
+			}
 
 } # END FUNCTION
 
@@ -773,9 +778,9 @@ if(clk("TARDISdrift1")) {
 		interval(0)
 		runOnChat(1)
 
-		if(TARDIS:tardisFlying() == 1) {
-			TARDIS:tardisFlightmode()
-		}
+		#if(TARDIS:tardisFlying() == 1) {
+		#	TARDIS:tardisFlightmode()
+		#}
 	}
 	if( (TARDIS:tardisPowered() == 1) & (TARDIS:tardisArtronEnergy() > 6) & (DRIFTSPIN == 1)) {
 
@@ -795,7 +800,7 @@ if(clk("TARDISdrift2")) {
 			TARDIS:tardisMaterialise()
     }
 }
-			
+
 if(clk("EscapeFuncMakeSane")) {
 	TARDIS:tardisSetDestination(TARDIS:tardisLastPos(), TARDIS:tardisLastAng())
 }
@@ -955,7 +960,6 @@ if(chatClk(owner())) {
     LastSaid = owner():lastSaid():lower():explode(" ")
     COMMAND = LastSaid[1,string]
     ARGUMENT1 = LastSaid[2,string]
-
 
 if(COMMAND=="!drift") {
     hideChat(1)
